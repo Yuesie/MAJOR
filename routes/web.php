@@ -5,12 +5,21 @@ use App\Http\Controllers\RiskControlController;
 use App\Http\Controllers\MahRegisterController;
 use App\Http\Controllers\BarrierAssessmentController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
-// Biarkan route 'Auth' di luar. 
-Auth::routes(['register' => false]); // Menonaktifkan pendaftaran
+// Menonaktifkan pendaftaran (register) bawaan Laravel
+Auth::routes(['register' => false]); 
+
+// --- OVERRIDE RUTE LOGIN (MENGGUNAKAN VIEW KUSTOM) ---
+// Rute ini harus didefinisikan setelah Auth::routes() agar menimpa view form login bawaan.
+Route::get('/login', function () {
+    // Pastikan view ini ada di resources/views/auth/custom-login.blade.php
+    return view('auth.custom-login'); 
+})->name('login');
+// --------------------------------------------------------
 
 
-// --- GRUP UNTUK HALAMAN YANG WAJIB LOGIN ---
+// --- GRUP UNTUK HALAMAN YANG WAJIB LOGIN (Middleware 'auth') ---
 Route::middleware(['auth'])->group(function () {
 
     // Dashboard
@@ -25,13 +34,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('risk-control/print-pdf', [RiskControlController::class, 'printPdf'])
         ->name('risk-control.print-pdf');
 
-    // ==========================================================
-    // ==> (PERBAIKAN) NAMA CONTROLLER SUDAH BENAR <==
-    // ==========================================================
+    // --- BAGIAN BARRIER ASSESSMENT ---
     Route::get('barrier-assessments/print-pdf', [BarrierAssessmentController::class, 'printPdf'])
         ->name('barrier-assessments.print-pdf');
 
-    // Baru daftarkan resource-nya
+    // Daftarkan resource-nya
     Route::resource('mah-register', MahRegisterController::class);
     Route::resource('risk-control', RiskControlController::class);
     Route::resource('barrier-assessments', BarrierAssessmentController::class);

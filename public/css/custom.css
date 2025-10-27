@@ -23,3 +23,14 @@
     height: 65px !important; 
     padding: 8px !important;
 }
+
+/* resources/sass/app.scss */
+
+.login-page-bg {
+    background-image: url('/images/map.png') !important; 
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-position: center center !important;
+    background-color: #f0f0f0; /* Warna cadangan */
+}

@@ -6,3 +6,43 @@
 
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
+
+// -------------------------------------------------------------------
+// CUSTOM STYLE UNTUK HALAMAN LOGIN (Target: body class 'login-bg-image')
+// -------------------------------------------------------------------
+
+// 1. Latar Belakang Penuh Gambar (Target: Body)
+.login-bg-image {
+    /* Menggunakan gambar map.png dari folder public/images/ */
+    background-image: url('/images/background.jpg') !important; 
+    
+    /* Properti penting agar gambar tampil penuh */
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-position: center center !important;
+    background-color: #333; /* Warna cadangan */
+}
+
+// 2. Kustomisasi Kotak Login (Card) AdminLTE
+.login-box .card {
+    /* Membuat kotak login semi-transparan agar background terlihat */
+    background-color: rgba(255, 255, 255, 0.95) !important; 
+    border-radius: 10px !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4) !important; /* Bayangan lebih gelap */
+}
+
+// 3. Menghilangkan Header Biru Bawaan AdminLTE
+.login-box .card-header {
+    background-color: transparent !important; 
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+// 4. Kustomisasi Tombol Login (Override Bootstrap .btn-primary)
+.btn-primary {
+    background-color: #0088AA !important; /* Warna kustom, misalnya biru kehijauan */
+    border-color: #0088AA !important;
+    font-weight: bold;
+}
+
